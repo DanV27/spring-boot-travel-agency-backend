@@ -22,7 +22,9 @@ public class Cart {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @Column(name = "cart_id")
     private Long id;
+
 
     @Column(name = "order_tracking_number")
     private String orderTrackingNumber;

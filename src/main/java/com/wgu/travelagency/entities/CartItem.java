@@ -12,7 +12,7 @@ import java.util.HashSet;
 import java.util.Set;
 
 @Entity
-@Table(name = "cart_item")
+@Table(name = "cart_items")
 @Getter
 @Setter
 @NoArgsConstructor
@@ -20,7 +20,9 @@ public class CartItem {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @Column(name = "cart_item_id")
     private Long id;
+
 
     // CartItem -> Vacation
     @ManyToOne
@@ -30,7 +32,7 @@ public class CartItem {
     // CartItem <-> Excursions (many-to-many)
     @ManyToMany
     @JoinTable(
-            name = "cart_item_excursion",
+            name = "excursion_cartitem",
             joinColumns = @JoinColumn(name = "cart_item_id"),
             inverseJoinColumns = @JoinColumn(name = "excursion_id")
     )

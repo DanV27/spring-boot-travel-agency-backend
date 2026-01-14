@@ -14,7 +14,7 @@ import java.util.HashSet;
 import java.util.Set;
 
 @Entity
-@Table(name = "vacation")
+@Table(name = "vacations")
 @Getter
 @Setter
 @NoArgsConstructor
@@ -22,15 +22,19 @@ public class Vacation {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @Column(name = "vacation_id")
     private Long id;
+
 
     @Column(name = "vacation_title")
     private String vacationTitle;
 
     private String description;
 
-    @Column(name = "travel_price")
+    @Column(name = "travel_fare_price")
     private BigDecimal travelPrice;
+
+
 
     @Column(name = "image_url")
     private String imageURL;
