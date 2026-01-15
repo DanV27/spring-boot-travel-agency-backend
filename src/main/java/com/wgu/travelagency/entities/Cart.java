@@ -14,9 +14,7 @@ import java.util.HashSet;
 import java.util.Set;
 
 @Entity
-@Table(name = "cart")
-@Getter
-@Setter
+@Table(name = "carts")
 @NoArgsConstructor
 public class Cart {
 
@@ -36,7 +34,9 @@ public class Cart {
     private int partySize;
 
     @Enumerated(EnumType.STRING)
+    @Column(name = "status")
     private StatusType status;
+
 
     @CreationTimestamp
     @Temporal(TemporalType.TIMESTAMP)
@@ -57,5 +57,37 @@ public class Cart {
     @OneToMany(mappedBy = "cart", cascade = CascadeType.ALL)
     @JsonIgnore
     private Set<CartItem> cartItems = new HashSet<>();
+
+    public String getOrderTrackingNumber() {
+        return orderTrackingNumber;
+    }
+
+    public void setOrderTrackingNumber(String orderTrackingNumber) {
+        this.orderTrackingNumber = orderTrackingNumber;
+    }
+
+    public StatusType getStatus() {
+        return status;
+    }
+
+    public void setStatus(StatusType status) {
+        this.status = status;
+    }
+
+    public Customer getCustomer() {
+        return customer;
+    }
+
+    public void setCustomer(Customer customer) {
+        this.customer = customer;
+    }
+
+    public Set<CartItem> getCartItems() {
+        return cartItems;
+    }
+
+    public void setCartItems(Set<CartItem> cartItems) {
+        this.cartItems = cartItems;
+    }
 }
 
