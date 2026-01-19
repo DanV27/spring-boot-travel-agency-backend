@@ -4,12 +4,21 @@ import com.wgu.travelagency.entities.Cart;
 import com.wgu.travelagency.entities.CartItem;
 import com.wgu.travelagency.entities.Customer;
 
+import jakarta.validation.Valid;
+import jakarta.validation.constraints.NotNull;
+
+
 import java.util.Set;
 
 public class Purchase {
 
+    @Valid
+    @NotNull
     private Customer customer;
+    @Valid
+    @NotNull
     private Cart cart;
+    @NotNull
     private Set<CartItem> cartItems;
 
     public Purchase() {}

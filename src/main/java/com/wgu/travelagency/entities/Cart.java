@@ -13,6 +13,11 @@ import java.util.Date;
 import java.util.HashSet;
 import java.util.Set;
 
+import jakarta.validation.constraints.DecimalMin;
+import jakarta.validation.constraints.Min;
+import jakarta.validation.constraints.NotNull;
+
+
 @Entity
 @Table(name = "carts")
 @NoArgsConstructor
@@ -27,9 +32,12 @@ public class Cart {
     @Column(name = "order_tracking_number")
     private String orderTrackingNumber;
 
+    @NotNull
+    @DecimalMin("0.0")
     @Column(name = "package_price")
     private BigDecimal packagePrice;
 
+    @Min(1)
     @Column(name = "party_size")
     private int partySize;
 

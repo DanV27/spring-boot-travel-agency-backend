@@ -12,6 +12,12 @@ import java.util.Date;
 import java.util.HashSet;
 import java.util.Set;
 
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.Pattern;
+import jakarta.validation.constraints.Size;
+
+
 @Entity
 @Table(name = "customers")
 @Getter
@@ -24,18 +30,28 @@ public class Customer {
     @Column(name = "customer_id")
     private Long id;
 
-
+    @NotBlank
+    @Size(min = 2, max = 45)
     @Column(name = "first_name")
     private String firstName;
 
+    @NotBlank
+    @Size(min = 2, max = 45)
     @Column(name = "last_name")
     private String lastName;
 
+    @NotBlank
+    @Size(min = 2, max = 255)
     private String address;
 
+    @NotBlank
+    @Size(min = 2, max = 10)
     @Column(name = "postal_code")
     private String postalCode;
 
+    @NotBlank
+    @Size(min = 7, max = 20)
+    @Pattern(regexp = "^[0-9+()\\-\\s]*$", message = "Invalid phone number")
     private String phone;
 
     @CreationTimestamp
@@ -49,6 +65,7 @@ public class Customer {
     private Date lastUpdate;
 
     // Customer -> Division (Many customers belong to one division)
+    @NotNull
     @ManyToOne
     @JoinColumn(name = "division_id")
     private Division division;
