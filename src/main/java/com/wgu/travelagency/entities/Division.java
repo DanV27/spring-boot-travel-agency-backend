@@ -13,7 +13,7 @@ import java.util.HashSet;
 import java.util.Set;
 
 @Entity
-@Table(name = "division")
+@Table(name = "divisions")
 @Getter
 @Setter
 @NoArgsConstructor
@@ -25,7 +25,7 @@ public class Division {
     private Long id;
 
 
-    @Column(name = "division_name")
+    @Column(name = "division")
     private String divisionName;
 
     @CreationTimestamp

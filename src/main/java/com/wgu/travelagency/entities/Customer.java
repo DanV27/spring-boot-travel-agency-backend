@@ -32,12 +32,12 @@ public class Customer {
 
     @NotBlank
     @Size(min = 2, max = 45)
-    @Column(name = "first_name")
+    @Column(name = "customer_first_name")
     private String firstName;
 
     @NotBlank
     @Size(min = 2, max = 45)
-    @Column(name = "last_name")
+    @Column(name = "customer_last_name")
     private String lastName;
 
     @NotBlank

@@ -13,7 +13,7 @@ import java.util.HashSet;
 import java.util.Set;
 
 @Entity
-@Table(name = "country")
+@Table(name = "countries")
 @Getter
 @Setter
 @NoArgsConstructor
@@ -25,7 +25,7 @@ public class Country {
     private Long id;
 
 
-    @Column(name = "country_name")
+    @Column(name = "country")
     private String countryName;
 
     @CreationTimestamp

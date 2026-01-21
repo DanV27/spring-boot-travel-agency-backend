@@ -8,4 +8,8 @@ import org.springframework.web.bind.annotation.CrossOrigin;
 @CrossOrigin("http://localhost:4200")
 @RepositoryRestResource(collectionResourceRel = "customers", path = "customers")
 public interface CustomerRepository extends JpaRepository<Customer, Long> {
+    boolean existsByFirstNameAndLastNameAndPhone(String firstName,
+                                                 String lastName,
+                                                 String phone);
+
 }
