@@ -10,6 +10,8 @@ import org.springframework.stereotype.Service;
 
 import java.util.Set;
 import java.util.UUID;
+import java.math.BigDecimal;
+
 
 @Service
 public class CheckoutServiceImpl implements CheckoutService {
@@ -24,36 +26,48 @@ public class CheckoutServiceImpl implements CheckoutService {
     @Transactional
     public PurchaseResponse placeOrder(Purchase purchase) {
 
-        // unpack
         Customer customer = purchase.getCustomer();
         Cart cart = purchase.getCart();
         Set<CartItem> cartItems = purchase.getCartItems();
 
-        // tracking number
+        cart.setId(null);
+        for (CartItem item : cartItems) {
+            item.setId(null);
+        }
+
+        // defaults required by validation / DB
+        if (cart.getPartySize() < 1) {
+            cart.setPartySize(1);
+        }
+
+        if (cart.getPackagePrice() == null) {
+            BigDecimal total = BigDecimal.ZERO;
+            for (CartItem item : cartItems) {
+                if (item.getVacation() != null && item.getVacation().getTravelPrice() != null) {
+                    total = total.add(item.getVacation().getTravelPrice());
+                }
+            }
+            cart.setPackagePrice(total);
+        }
+
         String orderTrackingNumber = generateOrderTrackingNumber();
         cart.setOrderTrackingNumber(orderTrackingNumber);
 
-        // status (UML enum: pending/ordered/cancelled)
         cart.setStatus(StatusType.ordered);
 
-        // link cart <-> customer
         cart.setCustomer(customer);
 
-        // link cartItems <-> cart
         for (CartItem item : cartItems) {
             item.setCart(cart);
         }
         cart.setCartItems(cartItems);
 
-        // IMPORTANT:
-        // Save via Customer so cascades persist Cart + CartItems (assuming your entity cascades are set).
-        // If you have a helper like customer.add(cart), use it (recommended).
-        customer.getCarts().add(cart);
-
+        customer.add(cart);
         customerRepository.save(customer);
 
         return new PurchaseResponse(orderTrackingNumber);
     }
+
 
     private String generateOrderTrackingNumber() {
         return UUID.randomUUID().toString();

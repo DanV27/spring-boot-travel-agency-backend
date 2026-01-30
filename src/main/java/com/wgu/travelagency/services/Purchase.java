@@ -12,10 +12,10 @@ import java.util.Set;
 
 public class Purchase {
 
-    @Valid
+
     @NotNull
     private Customer customer;
-    @Valid
+
     @NotNull
     private Cart cart;
     @NotNull

@@ -44,8 +44,7 @@ public class Customer {
     @Size(min = 2, max = 255)
     private String address;
 
-    @NotBlank
-    @Size(min = 2, max = 10)
+
     @Column(name = "postal_code")
     private String postalCode;
 
@@ -65,7 +64,7 @@ public class Customer {
     private Date lastUpdate;
 
     // Customer -> Division (Many customers belong to one division)
-    @NotNull
+
     @ManyToOne
     @JoinColumn(name = "division_id")
     private Division division;
