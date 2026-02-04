@@ -1,5 +1,6 @@
 package com.wgu.travelagency.entities;
 
+import com.fasterxml.jackson.annotation.JsonAlias;
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import jakarta.persistence.*;
@@ -26,18 +27,25 @@ public class Vacation {
     @Column(name = "vacation_id")
     private Long id;
 
+    // Angular expects snake_case in GET responses; accept either naming style on POST.
     @Column(name = "vacation_title")
+    @JsonProperty("vacation_title")
+    @JsonAlias({"vacation_title", "vacationTitle"})
     private String vacationTitle;
 
-    private String description;
-
-    // fixed: Match the ACTUAL DB column name
+    // Angular expects "travel_price" in GET responses; accept either naming style on POST.
     @Column(name = "travel_fare_price")
+    @JsonProperty("travel_price")
+    @JsonAlias({"travel_price", "travelPrice"})
     private BigDecimal travelPrice;
 
-    // fixed:  Match Angular’s image_URL binding
+    @Column(name = "description")
+    private String description;
+
+    // Angular expects "image_URL" in GET responses.
     @Column(name = "image_url")
     @JsonProperty("image_URL")
+    @JsonAlias({"image_URL", "imageUrl", "image_url"})
     private String imageURL;
 
     @CreationTimestamp
@@ -50,16 +58,12 @@ public class Vacation {
     @Column(name = "last_update")
     private Date lastUpdate;
 
-    // Vacation -> Excursions
-    @OneToMany(mappedBy = "vacation")
+    // One vacation can have many excursions.
+    // Ignored in JSON to prevent infinite recursion in REST responses.
+    @OneToMany(mappedBy = "vacation", cascade = CascadeType.ALL)
     @JsonIgnore
     private Set<Excursion> excursions = new HashSet<>();
-
-    @JsonProperty("travel_price")
-    public BigDecimal getTravel_price() {
-        return travelPrice;
-    }
-
 }
+
 
 

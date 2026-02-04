@@ -1,10 +1,8 @@
 package com.wgu.travelagency.entities;
 
-
-
+import com.fasterxml.jackson.annotation.JsonAlias;
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonProperty;
-import com.wgu.travelagency.entities.Vacation;
 import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
@@ -27,17 +25,22 @@ public class Excursion {
     @Column(name = "excursion_id")
     private Long id;
 
-    @JsonProperty("excursion_title")
+    // Angular expects snake_case in GET responses.
     @Column(name = "excursion_title")
+    @JsonProperty("excursion_title")
+    @JsonAlias({"excursion_title", "excursionTitle"})
     private String excursionTitle;
 
-    @JsonProperty("excursion_price")
+    // Angular expects snake_case in GET responses.
     @Column(name = "excursion_price")
+    @JsonProperty("excursion_price")
+    @JsonAlias({"excursion_price", "excursionPrice"})
     private BigDecimal excursionPrice;
 
-    //fixed
-    @JsonProperty("image_URL")
+    // Angular expects "image_URL" in GET responses.
     @Column(name = "image_url")
+    @JsonProperty("image_URL")
+    @JsonAlias({"image_URL", "imageUrl", "image_url"})
     private String imageURL;
 
     @CreationTimestamp
@@ -50,10 +53,12 @@ public class Excursion {
     @Column(name = "last_update")
     private Date lastUpdate;
 
-    // Excursion -> Vacation (many excursions belong to one vacation)
-    @ManyToOne
+    // Many excursions belong to one vacation.
+    // Ignored in JSON to prevent infinite recursion in REST responses.
+    @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "vacation_id", nullable = false)
     @JsonIgnore
     private Vacation vacation;
 }
+
 

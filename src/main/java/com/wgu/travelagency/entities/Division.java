@@ -24,7 +24,6 @@ public class Division {
     @Column(name = "division_id")
     private Long id;
 
-
     @Column(name = "division")
     private String divisionName;
 
@@ -38,13 +37,15 @@ public class Division {
     @Column(name = "last_update")
     private Date lastUpdate;
 
-    // Division -> Country
+    // Many divisions belong to one country.
     @ManyToOne
     @JoinColumn(name = "country_id")
     private Country country;
 
-    // Division -> Customers
-    @OneToMany(mappedBy = "division")
+    // One division can have many customers.
+    // Ignored to prevent infinite recursion in REST responses.
+    @OneToMany(mappedBy = "division", cascade = CascadeType.ALL)
     @JsonIgnore
     private Set<Customer> customers = new HashSet<>();
 }
+

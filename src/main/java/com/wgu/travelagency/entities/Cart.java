@@ -1,11 +1,12 @@
 package com.wgu.travelagency.entities;
 
+import com.fasterxml.jackson.annotation.JsonAlias;
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
-
+import jakarta.validation.constraints.Min;
 import lombok.Data;
 import lombok.NoArgsConstructor;
-import lombok.Setter;import org.hibernate.annotations.CreationTimestamp;
+import org.hibernate.annotations.CreationTimestamp;
 import org.hibernate.annotations.UpdateTimestamp;
 
 import java.math.BigDecimal;
@@ -13,12 +14,7 @@ import java.util.Date;
 import java.util.HashSet;
 import java.util.Set;
 
-import jakarta.validation.constraints.DecimalMin;
-import jakarta.validation.constraints.Min;
-import jakarta.validation.constraints.NotNull;
-
 @Data
-
 @Entity
 @Table(name = "carts")
 @NoArgsConstructor
@@ -29,23 +25,23 @@ public class Cart {
     @Column(name = "cart_id")
     private Long id;
 
-
     @Column(name = "order_tracking_number")
     private String orderTrackingNumber;
 
-
-
+    // Total package price sent from Angular checkout.
     @Column(name = "package_price")
+    @JsonAlias({"package_price", "packagePrice", "bagTotal"})
     private BigDecimal packagePrice;
 
+    // Number of travelers in the party.
     @Min(1)
     @Column(name = "party_size")
+    @JsonAlias({"party_size", "partySize"})
     private int partySize;
 
     @Enumerated(EnumType.STRING)
     @Column(name = "status")
     private StatusType status;
-
 
     @CreationTimestamp
     @Temporal(TemporalType.TIMESTAMP)
@@ -57,46 +53,16 @@ public class Cart {
     @Column(name = "last_update")
     private Date lastUpdate;
 
-    // Cart -> Customer (many carts belong to one customer)
+    // Many carts belong to one customer.
     @ManyToOne
     @JoinColumn(name = "customer_id")
     private Customer customer;
 
-    // Cart -> CartItems (one cart has many items)
+    // One cart can contain many cart items.
+    // Ignored to prevent infinite JSON recursion.
     @OneToMany(mappedBy = "cart", cascade = CascadeType.ALL)
     @JsonIgnore
     private Set<CartItem> cartItems = new HashSet<>();
-
-    public String getOrderTrackingNumber() {
-        return orderTrackingNumber;
-    }
-
-    public void setOrderTrackingNumber(String orderTrackingNumber) {
-        this.orderTrackingNumber = orderTrackingNumber;
-    }
-
-    public StatusType getStatus() {
-        return status;
-    }
-
-    public void setStatus(StatusType status) {
-        this.status = status;
-    }
-
-    public Customer getCustomer() {
-        return customer;
-    }
-
-    public void setCustomer(Customer customer) {
-        this.customer = customer;
-    }
-
-    public Set<CartItem> getCartItems() {
-        return cartItems;
-    }
-
-    public void setCartItems(Set<CartItem> cartItems) {
-        this.cartItems = cartItems;
-    }
 }
+
 

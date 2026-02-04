@@ -24,7 +24,6 @@ public class Country {
     @Column(name = "country_id")
     private Long id;
 
-
     @Column(name = "country")
     private String countryName;
 
@@ -38,8 +37,10 @@ public class Country {
     @Column(name = "last_update")
     private Date lastUpdate;
 
-    // Country -> Divisions
-    @OneToMany(mappedBy = "country")
+    // One country can have many divisions.
+    // Ignored to prevent infinite recursion in REST responses.
+    @OneToMany(mappedBy = "country", cascade = CascadeType.ALL)
     @JsonIgnore
     private Set<Division> divisions = new HashSet<>();
 }
+
